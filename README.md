@@ -16,34 +16,14 @@ If you want to build from source you'll need:
 * Get the `Nightly 0.8.1.68-dev.g8dadea6` or newer release of the ReXGlue SDK.
 * Put your your own legally owned game's XEX file into `extracted`.
 * Copy the path to `rexglue` or `rexglue.exe` from the downloaded SDK, then in the downloaded and *extracted* `project-eleven` archive, run `rexglue --verbose --log-file ../logs/recomp.log codegen`
-* After codegen is successful, run `cmake --preset linux-amd64-relwithdebinfo -DCMAKE_PREFIX_PATH=/path/to/rexglue-sdk` to configure (be sure to select your platform), if not sure, check `CMakePresets.json`)
-* Build the code with `cmake --build out/build/linux-amd64-relwithdebinfo` (Again, be sure to select your platform)
-* The compiled executable will be inside `out/build/linux-amd64-relwithdebinfo` (or what your platform was).
+* After codegen is successful, run `cmake --preset linux-amd64 -DCMAKE_PREFIX_PATH=/path/to/rexglue-sdk` to configure (be sure to select your platform), if not sure, check `CMakePresets.json`)
+* Build the code with `cmake --build out/build/linux-amd64` (Again, be sure to select your platform)
+* The compiled executable will be inside `out/build/linux-amd64` (or what your platform was).
 
 ### Windows setup
-`cmake --preset win-amd64-relwithdebinfo -DCMAKE_PREFIX_PATH=D:\Projects\rexglue-sdk-0.8.1.68-dev.g8dadea6-win-amd64\win-amd64 -DCMAKE_MAKE_PROGRAM=D:\Code-projects\ninja-win\ninja.exe`
+`cmake --preset win-amd64 -DCMAKE_PREFIX_PATH=D:\Projects\rexglue-sdk-0.8.1.68-dev.g8dadea6-win-amd64\win-amd64 -DCMAKE_MAKE_PROGRAM=D:\Code-projects\ninja-win\ninja.exe`
 
-`cmake --build out/build/win-amd64-relwithdebinfo`
-
-
-### Post-compilation tasks
-You will need to copy over the dependency libraries from `linux-amd64/lib` (on linux) or from `win-amd64/bin` (on windows).
-
-|Dependency         |Library Name       |Remarks                                           |
-|-------------------|------------------|--------------------------------------------------|
-|linux-tracy        |libTracyClient.so |no append: release `d`: debug `rd`: relwithdebinfo|
-|linux-rexruntime   |librexruntime.so  |no append: release `d`: debug `rd`: relwithdebinfo|
-|linux-xenosplugin  |librexgpu-xenos.so|no append: release `d`: debug `rd`: relwithdebinfo|
-|windows-tracy      |TracyClient.dll   |no append: release `d`: debug `rd`: relwithdebinfo|
-|windows-rexruntime |rexruntime.dll    |no append: release `d`: debug `rd`: relwithdebinfo|
-|windows-xenosplugin|rexgpu-xenos.dll  |no append: release `d`: debug `rd`: relwithdebinfo|
-
-
-> todo: update section with 0.12 instructions.
-### ReXGlue version 0.12
-* Has different build output: now generates all 3 versions(´rel,debug,relwithdebinfo´) at once
-* no post-compilation copy required, bunch of new libraries added
-* more details to come
+`cmake --build out/build/win-amd64`
 
 ## Usage
 * Likely everything works that does on Xenia. Even the OP/ED videos likely work.
@@ -55,8 +35,8 @@ You will need to copy over the dependency libraries from `linux-amd64/lib` (on l
 Just get the new release of ReXGlue SDK, then
 * `[downloaded rexglue archive extraction folder]/linux-amd64/bin/rexglue init --project-name project-eleven --xex-path ./project-eleven/extracted/default.xex --game-root=./project-eleven/extracted --project-root ./project-eleven/`
 * `[downloaded rexglue archive extraction folder]/linux-amd64/bin/rexglue --verbose --log-file ../logs/recomp.log codegen`
-* `cmake --preset linux-amd64-relwithdebinfo -DCMAKE_PREFIX_PATH=[downloaded rexglue archive extraction folder]/linux-amd64/`
-* `cmake --build out/build/linux-amd64-relwithdebinfo`
+* `cmake --preset linux-amd64 -DCMAKE_PREFIX_PATH=[downloaded rexglue archive extraction folder]/linux-amd64/`
+* `cmake --build out/build/linux-amd64`
 
 ## Troubleshooting
 * If you see something like
