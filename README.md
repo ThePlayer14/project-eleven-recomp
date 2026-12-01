@@ -39,6 +39,12 @@ You will need to copy over the dependency libraries from `linux-amd64/lib` (on l
 |windows-xenosplugin|rexgpu-xenos.dll  |no append: release `d`: debug `rd`: relwithdebinfo|
 
 
+> todo: update section with 0.12 instructions.
+### ReXGlue version 0.12
+* Has different build output: now generates all 3 versions(´rel,debug,relwithdebinfo´) at once
+* no post-compilation copy required, bunch of new libraries added
+* more details to come
+
 ## Usage
 * Likely everything works that does on Xenia. Even the OP/ED videos likely work.
 * To launch, use `./project_eleven --game_data_root="extracted/" --user_data_root="userdata/" --cache_path="cache/" --gpu_plugin=xenos --no-fullscreen`.
