@@ -1,0 +1,17 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "11eyes: CrossOver",
+  "wikidata": "Q1347470",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "status": "released",
+  "targets": ["Android","Windows","Linux"],
+  "toolchain": "Rexglue",
+  "approach": "",
+  "original": {"region":"Japan","revision":"0.0.0.1","serial":"FV200401J0X11","sha1":"8b8c7d709b53c290fea610e8d0b8a9fb043307ad"},
+  "launchers": [],
+  "maintainers": [],
+  "help": [],
+  "links": [],
+  "notes": ""
+}
