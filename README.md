@@ -57,6 +57,18 @@ Specify the address in here, and if you don't specify an end or a size, the code
 * `[warning] [fs] [t568379] VFS: 'ShaderDumpxe:\CompareBackEnds' -> [no device]` -> an insignificant "error" that doesn't affect anything, left uncommented in ReXGlue for some reason.
 * `./project_eleven: symbol lookup error: ./project_eleven: undefined symbol: _ZTVN3rex2ui21SDLWindowedAppContextE` -> Make sure you're using up-to date DLLs or `.so` files from the SDK you're building with.
 
+### Android build notes
+Create a TOML file with the following:
+```
+[title]
+game_root = "/storage/emulated/0/Android/data/com.example.projeleven/files/project_eleven/game"
+
+[apu]
+force_stereo = true
+
+```
+The `[apu]` section's `force_stereo` option is important there, because it restricts channels to 2 instead of the default 6, which causes the voiceover data to be lost.
+
 ## Legal
 
 This repository does not contain any game assets, game code, ROMs, XEX files, textures, audio, or other copyrighted material.
