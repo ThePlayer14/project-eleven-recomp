@@ -10,6 +10,7 @@ If you want to build from source you'll need:
 * Visual Studio / MSVC / GCC / LLVM
 * Clang 20+
 * [Ninja-build](https://github.com/ninja-build/ninja/releases)
+* Android API34 build tools (for Android)
 * Your legally owned game files
 
 ## Setup
